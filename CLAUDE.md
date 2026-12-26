@@ -8,14 +8,6 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 詳細仕様: `slack-server-spec.md`
 
-## 技術スタック
-
-- Python 3.13
-- Slack Bolt for Python + Flask（Event API受信・ack自動処理）
-- httpx（ハンドラー呼び出し）
-- PyYAML（config.yaml 読み込み）
-- Terraform（GCP リソース管理 → `infra/` リポジトリに移行済み）
-
 ## コマンド
 
 ```bash
@@ -91,11 +83,3 @@ REVISION=$(gcloud run services describe slack-interface-server --region asia-nor
 gcloud run revisions describe $REVISION --region asia-northeast1 --project <PROJECT_ID> --format="value(spec.containers[0].image)"
 # sha256:... をAR側の digest と比較する
 ```
-
-## 実装順序
-
-1. `infra/gcp/slack_interface_server.tf` - Cloud Run / AR / Secret Manager（`infra/` リポ）
-2. `app.py` + `router.py` + `handler_client.py`
-3. `Dockerfile` + `requirements.txt` + `Makefile`
-4. `terraform apply`（`infra/gcp/`）→ Cloud Run URL → Slack App Event Subscriptions に設定
-5. Socket Mode でローカル確認 → Cloud Run でエンドツーエンド確認
