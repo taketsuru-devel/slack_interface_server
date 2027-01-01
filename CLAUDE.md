@@ -47,7 +47,7 @@ worker.py         # 履歴取得・ルーティング・画像取得・ハンド
 
 ```
 POST /query
-{ "question": str, "thread_history": [...], "user_id": str, "channel_id": str, "files": [{"name", "mimetype", "data_base64"}] }
+{ "question": str, "thread_history": [...], "user_id": str, "channel_id": str, "thread_ts": str, "files": [{"name", "mimetype", "data_base64"}] }
 → { "answer": str }
 ```
 

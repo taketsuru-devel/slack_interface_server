@@ -32,6 +32,7 @@ def call_handler(
     thread_history: list[dict],
     user_id: str,
     channel_id: str,
+    thread_ts: str,
     files: list[dict] | None = None,
 ) -> str:
     payload = {
@@ -39,6 +40,7 @@ def call_handler(
         "thread_history": thread_history,
         "user_id": user_id,
         "channel_id": channel_id,
+        "thread_ts": thread_ts,
         "files": files or [],
     }
     headers = {}

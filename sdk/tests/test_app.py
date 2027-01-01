@@ -79,7 +79,7 @@ class TestQuery:
         assert captured["req"].channel_id == "C1"
 
 
-class TestFiles:
+class TestOptionalFields:
     def _capture(self, body: dict) -> HandlerRequest:
         captured = {}
 
@@ -102,3 +102,11 @@ class TestFiles:
     def test_query_files_default_empty(self):
         req = self._capture({"question": "q"})
         assert req.files == []
+
+    def test_query_passes_thread_ts(self):
+        req = self._capture({"question": "q", "thread_ts": "90.0"})
+        assert req.thread_ts == "90.0"
+
+    def test_query_thread_ts_default_empty(self):
+        req = self._capture({"question": "q"})
+        assert req.thread_ts == ""

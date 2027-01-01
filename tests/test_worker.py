@@ -80,3 +80,29 @@ def test_updates_placeholder_with_error_when_handler_fails(monkeypatch, fake_rou
     assert client.updates == [
         {"channel": "C1", "ts": "101.0", "text": "エラーが発生しました: TimeoutError"}
     ]
+
+
+@pytest.mark.parametrize(
+    ("extra", "expected"),
+    [({}, "100.0"), ({"thread_ts": "90.0"}, "90.0")],
+    ids=["新しい発言", "スレッド内の返信"],
+)
+def test_passes_thread_ts(monkeypatch, fake_route, extra, expected):
+    calls = []
+
+    def fake_call_handler(url, **kwargs):
+        calls.append(kwargs)
+        return "ok"
+
+    monkeypatch.setattr(worker, "call_handler", fake_call_handler)
+
+    worker.process_mention(
+        EVENT | extra,
+        question="今月は？",
+        placeholder_ts="101.0",
+        client=FakeClient(),
+        bot_user_id="B1",
+        token="t",
+    )
+
+    assert calls[0]["thread_ts"] == expected
