@@ -2,7 +2,7 @@ import os
 
 import httpx
 
-TIMEOUT = 300.0
+TIMEOUT = httpx.Timeout(300.0, connect=5.0)
 METADATA_URL = (
     "http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/identity"
 )

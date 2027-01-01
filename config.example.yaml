@@ -10,6 +10,11 @@ handlers:
       type: channel
       value: "receipt"
     url: https://receipt-handler-xxxx.run.app
+  - name: night-queue
+    trigger:
+      type: channel
+      value: "night-queue"
+    url: http://10.0.0.2:8787  # VPC 内の VM に置いたハンドラー。Direct VPC egress が要る
   - name: fallback
     trigger:
       type: default
