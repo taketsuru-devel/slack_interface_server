@@ -5,10 +5,12 @@ from router import route
 from slack_files import extract_image_files
 
 
-def build_history(replies: dict, bot_user_id: str) -> list[dict]:
-    """今回の発言を除いた過去の会話履歴を構築する（古い順）"""
+def build_history(replies: dict, bot_user_id: str, exclude_ts: set[str]) -> list[dict]:
+    """exclude_ts（今回の発言と「考え中...」）を除いた過去の会話履歴を構築する（古い順）"""
     history = []
-    for msg in replies["messages"][:-1]:
+    for msg in replies["messages"]:
+        if msg["ts"] in exclude_ts:
+            continue
         role = "assistant" if msg.get("user") == bot_user_id else "user"
         history.append({"role": role, "content": msg["text"]})
     return history
@@ -37,7 +39,9 @@ def process_mention(
     try:
         # スレッド履歴取得
         replies = client.conversations_replies(channel=channel, ts=thread_ts)
-        thread_history = build_history(replies, bot_user_id=bot_user_id)
+        thread_history = build_history(
+            replies, bot_user_id=bot_user_id, exclude_ts={event["ts"], placeholder_ts}
+        )
 
         # ルーティング
         channel_name = get_channel_name(client, channel)

@@ -14,9 +14,10 @@ class FakeClient:
     def conversations_replies(self, channel, ts):
         return {
             "messages": [
-                {"user": "U1", "text": "前の質問"},
-                {"user": "B1", "text": "前の回答"},
-                {"user": "U1", "text": "今月は？"},
+                {"ts": "90.0", "user": "U1", "text": "前の質問"},
+                {"ts": "91.0", "user": "B1", "text": "前の回答"},
+                {"ts": "100.0", "user": "U1", "text": "<@B1> 今月は？"},
+                {"ts": "101.0", "user": "B1", "text": "考え中..."},
             ]
         }
 
@@ -25,6 +26,17 @@ class FakeClient:
 
     def chat_update(self, **kwargs):
         self.updates.append(kwargs)
+
+
+def test_build_history_is_empty_for_new_thread():
+    replies = {
+        "messages": [
+            {"ts": "100.0", "user": "U1", "text": "<@B1> 今月は？"},
+            {"ts": "101.0", "user": "B1", "text": "考え中..."},
+        ]
+    }
+
+    assert worker.build_history(replies, bot_user_id="B1", exclude_ts={"100.0", "101.0"}) == []
 
 
 @pytest.fixture
