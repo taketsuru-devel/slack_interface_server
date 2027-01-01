@@ -58,10 +58,12 @@ Content-Type: application/json
     {"role": "assistant", "content": "先月は4,500円でした"}
   ],
   "user_id": "U12345678",
-  "channel_id": "C12345678"
+  "channel_id": "C12345678",
+  "thread_ts": "1700000000.000100"
 }
 ```
 
+- `thread_ts`: 返信先スレッドの親メッセージの `ts`
 - `thread_history`: 今回の発言を除いた過去の会話履歴（古い順）。新規スレッドの場合は空配列 `[]`
 - `question`: 今回のユーザー発言（メンション除去済み）
 

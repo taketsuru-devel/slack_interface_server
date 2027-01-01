@@ -36,6 +36,7 @@ Content-Type: application/json
   ],
   "user_id": "U12345678",
   "channel_id": "C12345678",
+  "thread_ts": "1700000000.000100",
   "files": [
     {"name": "receipt.jpg", "mimetype": "image/jpeg", "data_base64": "/9j/4AAQ..."}
   ]
@@ -48,6 +49,7 @@ Content-Type: application/json
 | `thread_history` | array | 今回の発言を除いた過去の会話履歴（古い順）。新規スレッドは `[]` |
 | `user_id` | string | 発言したユーザーの Slack UID |
 | `channel_id` | string | 発言があったチャンネルの Slack ID |
+| `thread_ts` | string | 返信先スレッドの親メッセージの `ts`。新規スレッドでは今回の発言の `ts`。後からスレッドに投稿するハンドラーが使う。SDK では `HandlerRequest.thread_ts` の既定値が `""` |
 | `files` | array | 今回の発言に添付された画像（`mimetype` が `image/` で始まるもの）。各要素は `name`, `mimetype`, `data_base64`（base64 文字列）。画像がなければ `[]`。省略可能で、SDK では `HandlerRequest.files` の既定値が `[]` |
 
 #### Response
@@ -79,7 +81,7 @@ pip install "slack-handler-sdk @ git+https://github.com/taketsuru-devel/slack_in
 from slack_handler_sdk import HandlerRequest, create_handler_app, run_app
 
 def handle(req: HandlerRequest) -> str:
-    # req.question, req.thread_history, req.user_id, req.channel_id が利用可能
+    # req.question, req.thread_history, req.user_id, req.channel_id, req.thread_ts が利用可能
     return "ビジネスロジックの結果"
 
 app = create_handler_app(handle)

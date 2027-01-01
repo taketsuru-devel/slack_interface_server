@@ -53,6 +53,7 @@ def process_mention(
             thread_history=thread_history,
             user_id=event["user"],
             channel_id=channel,
+            thread_ts=thread_ts,
             files=files,
         )
     except Exception as e:
