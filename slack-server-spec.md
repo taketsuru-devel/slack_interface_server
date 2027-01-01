@@ -214,7 +214,11 @@ def handle_mention(event, say, client):
 
     # スレッド履歴取得
     replies = client.conversations_replies(channel=channel, ts=thread_ts)
-    thread_history = build_history(replies, bot_user_id=app.client.auth_test()["user_id"])
+    thread_history = build_history(
+        replies,
+        bot_user_id=app.client.auth_test()["user_id"],
+        exclude_ts={event["ts"], placeholder["ts"]},
+    )
 
     # ルーティング
     handler_url = route(channel_name=get_channel_name(client, channel))
